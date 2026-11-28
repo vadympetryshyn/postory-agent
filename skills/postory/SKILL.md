@@ -41,6 +41,12 @@ Each tool's own description has its arguments and answers; this skill says which
    them); `versions` only for an account whose text differs. Several posts: ONE `create_draft` with `posts` (up to
    10, each its own `parts`, and `scheduled_at`, accounts, labels or first comment where they differ), never one
    call per post. `post_type` picks the kind of post where an account's `list_accounts` limits list `post_types`.
+   An account's own post settings go in `network_settings` (`{connection_id: {field: value}}`, its fields the
+   `settings_schema` that `get_platform_rules` answers; `update_draft` changes only the fields sent, `null` clears one), e.g. a
+   YouTube video's `title`, `privacy_status` and `made_for_kids` (required before it can go out), `tags`,
+   `category_id`, `notify_subscribers`, `has_paid_product_placement`, and its cover `thumbnail_media_id`: the `id` of a
+   JPEG or PNG from `list_media_library` (`type=image`; `save_media_to_library` adds a draft's image). The draft's
+   `validation.issues` name a required setting still unset (`setting_required`).
    Too long for one post: a thread of `parts`, never a cut. Drafts reach no one, so save them
    without asking; the user edits them in Postory too. Helpers: `get_platform_rules` (what a post on a network may
    hold), `get_voice_profile` (the user's writing profile: who they are and their topics, and their own writing
