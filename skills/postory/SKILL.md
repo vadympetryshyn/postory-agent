@@ -57,8 +57,9 @@ Each tool's own description has its arguments and answers; this skill says which
    one's instructions from `list_skills`). **A skill** ("apply my skill Hook first to this"): `list_skills` gives
    the instructions the user saved in Postory; apply them to the text yourself. `generate_image` takes `skill` too.
    `save_skill` creates or changes one, `delete_skill` removes one (only when the user asks). **AI instructions**
-   (Settings → AI instructions and each account's page): `get_instructions` shows them, `update_instructions`
-   changes only the fields sent (only when the user asks).
+   (Settings → AI instructions and each account's page): `get_instructions` shows them, each account's bio,
+   writing profile and posting language too; `update_instructions` changes only the fields sent (only when the
+   user asks).
 3. **Edit and remove.** `list_drafts` finds saved posts, `get_draft` reads one whole, `update_draft` changes it (send
    back every part to keep, with its `id`); `duplicate_draft` copies any post, its media, alt text and labels too,
    into a new draft. "Remove" or "delete" means `archive_draft` (`restore_draft` brings back one that never went
@@ -79,7 +80,9 @@ Each tool's own description has its arguments and answers; this skill says which
 6. **Schedule.** A post not saved yet: `create_draft` with `scheduled_at` (or each post's in `posts`) saves and
    queues it in the same call. A saved draft: `schedule_draft` (every account on it at once) or `bulk_deliveries`
    (up to 10 per call); `scheduled_at: "next_slot"` takes the account's next free queue slot, `get_posting_slots`
-   suggests times. No confirmation needed: do it and say what was queued. Move a time with `bulk_deliveries`
+   suggests times. An account's weekly slots, their on/off switch and its finisher (the part sent after every
+   thread): `get_publish_settings` shows them, `update_publish_settings` changes them when the user asks. No
+   confirmation needed: do it and say what was queued. Move a time with `bulk_deliveries`
    `reschedule`, never cancel and re-create; cancel with `cancel_scheduled` (the post returns to drafts).
 7. **Calendar.** "My calendar" / "what's scheduled" is Postory's: `list_scheduled` (`since`/`until`; `include` adds
    the dated drafts and what went out) merges every account when none is named and there is no default; so do
