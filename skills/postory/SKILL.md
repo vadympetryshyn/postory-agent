@@ -59,14 +59,17 @@ Each tool's own description has its arguments and answers; this skill says which
    handle to @-mention). **A preset** ("use my preset Launch"): `list_presets` with its name gives the posting setup
    the user saved in Postory: write for its `connection_ids`, within `format.max_chars` (a thread when
    `format.thread`), in its `languages`, and follow its `instructions` as the user's own and its `skills` too (each
-   one's instructions from `list_skills`). **A skill** ("apply my skill Hook first to this"): `list_skills` gives
+   one's instructions from `list_skills`). `save_preset` creates or changes one (`list_presets` with `options` gives
+   the post types, languages and models it takes), `delete_preset` removes one (only when the user asks). **A skill** ("apply my skill Hook first to this"): `list_skills` gives
    the instructions the user saved in Postory; apply them to the text yourself. `generate_image` takes `skill` too.
    `save_skill` creates or changes one, `delete_skill` removes one (only when the user asks). **AI instructions**
    (Settings → AI instructions and each account's page): `get_instructions` shows them, each account's bio,
    writing profile and posting language too; `update_instructions` changes only the fields sent (only when the
    user asks).
 3. **Edit and remove.** `list_drafts` finds saved posts, `get_draft` reads one whole, `update_draft` changes it (send
-   back every part to keep, with its `id`); `duplicate_draft` copies any post, its media, alt text and labels too,
+   back every part to keep, with its `id`; `labels` tags it by name); `list_labels`, `save_label` (a new label with
+   its colour, or a rename or recolour) and `delete_label` (it leaves its posts, the posts stay) manage the user's
+   labels, the app's tags; `duplicate_draft` copies any post, its media, alt text and labels too,
    into a new draft; `format_post` fixes typos and lays out a draft (`post_id`, saved) or a `text` by the user's
    format rules, 3 credits when it changes something. "Remove" or "delete" means `archive_draft` (`restore_draft` brings back one that never went
    out); several: `bulk_drafts`. No tool deletes for good: asked to delete one that never went out permanently, tell
