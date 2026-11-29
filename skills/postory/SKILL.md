@@ -54,7 +54,8 @@ Each tool's own description has its arguments and answers; this skill says which
    Too long for one post: a thread of `parts`, never a cut. Drafts reach no one, so save them
    without asking; the user edits them in Postory too. Helpers: `get_platform_rules` (what a post on a network may
    hold), `get_voice_profile` (the user's writing profile: who they are and their topics, and their own writing
-   instructions, which you follow; its counters and best recent posts are examples), `search_mentions` (the exact
+   instructions, which you follow; its counters and best recent posts are examples; `refresh_voice_profile` rebuilds
+   it for 1 credit only when the user asks: price first, then the `confirmation_token` after their yes), `search_mentions` (the exact
    handle to @-mention). **A preset** ("use my preset Launch"): `list_presets` with its name gives the posting setup
    the user saved in Postory: write for its `connection_ids`, within `format.max_chars` (a thread when
    `format.thread`), in its `languages`, and follow its `instructions` as the user's own and its `skills` too (each
