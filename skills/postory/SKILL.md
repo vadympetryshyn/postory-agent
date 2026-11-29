@@ -74,7 +74,9 @@ Each tool's own description has its arguments and answers; this skill says which
    format rules, 3 credits when it changes something. "Remove" or "delete" means `archive_draft` (`restore_draft` brings back one that never went
    out); several: `bulk_drafts`. No tool deletes for good: asked to delete one that never went out permanently, tell
    the user only they can, by hand in the Postory Archive, and give the archive_url from its answer. A scheduled post: `cancel_scheduled`
-   first.
+   first. A post that went out: `edit_published_post` replaces part 1's text of its live post on the network (public at
+   once; only when the user asks; `delivery_id` is a `list_published` item's `id`); no tool deletes it from its
+   network: only the user can, in Postory (`post_url`).
 4. **Images.** The user's images in this chat: `attach_media_from_chat` right after `create_draft`. From their
    library: `list_media_library` (files and folders), then `attach_media_from_library`; `save_media_to_library` keeps
    a draft's file there. From a link: `attach_media_from_url`. On a draft: `update_media_alt` sets alt text,
