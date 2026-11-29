@@ -73,7 +73,10 @@ Each tool's own description has its arguments and answers; this skill says which
 4. **Images.** The user's images in this chat: `attach_media_from_chat` right after `create_draft`. From their
    library: `list_media_library` (files and folders), then `attach_media_from_library`; `save_media_to_library` keeps
    a draft's file there. From a link: `attach_media_from_url`. On a draft: `update_media_alt` sets alt text,
-   `remove_media` takes a file off (ids from `get_draft`). An imported post's image: `get_post_media`. A new image:
+   `remove_media` takes a file off (ids from `get_draft`). The library itself: `save_media_folder` and
+   `delete_media_folder` (its files stay), `update_library_media` (move, order, keep, a file's own alt),
+   `update_media_settings` (default folder, a longer auto-delete period). No tool deletes a library file or
+   shortens a period: give the user the `media_settings_url` or library link from the answer. An imported post's image: `get_post_media`. A new image:
    Postory's `generate_image` where the app offers it, before any image generator of your own — call it without a
    token for the price, show the price, and only after the user's yes in this chat call it with the
    `confirmation_token` (it goes on the draft part `post_id`, or the library); `pending`: `get_image_generation`.
