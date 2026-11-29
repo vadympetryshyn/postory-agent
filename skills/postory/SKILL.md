@@ -66,7 +66,8 @@ Each tool's own description has its arguments and answers; this skill says which
    user asks).
 3. **Edit and remove.** `list_drafts` finds saved posts, `get_draft` reads one whole, `update_draft` changes it (send
    back every part to keep, with its `id`); `duplicate_draft` copies any post, its media, alt text and labels too,
-   into a new draft. "Remove" or "delete" means `archive_draft` (`restore_draft` brings back one that never went
+   into a new draft; `format_post` fixes typos and lays out a draft (`post_id`, saved) or a `text` by the user's
+   format rules, 3 credits when it changes something. "Remove" or "delete" means `archive_draft` (`restore_draft` brings back one that never went
    out); several: `bulk_drafts`. No tool deletes for good: asked to delete one that never went out permanently, tell
    the user only they can, by hand in the Postory Archive, and give the archive_url from its answer. A scheduled post: `cancel_scheduled`
    first.
