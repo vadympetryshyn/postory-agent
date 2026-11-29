@@ -81,7 +81,10 @@ Each tool's own description has its arguments and answers; this skill says which
    queues it in the same call. A saved draft: `schedule_draft` (every account on it at once) or `bulk_deliveries`
    (up to 10 per call); `scheduled_at: "next_slot"` takes the account's next free queue slot, `get_posting_slots`
    suggests times. An account's weekly slots, their on/off switch and its finisher (the part sent after every
-   thread): `get_publish_settings` shows them, `update_publish_settings` changes them when the user asks. No
+   thread): `get_publish_settings` shows them, `update_publish_settings` changes them when the user asks.
+   `set_repeat` repeats a post from its scheduled delivery, not one sent by Publish now (`1d`…`1m`, `until`;
+   `off` stops it): a new post per occurrence, each charged when it publishes. `set_auto_plug` replies under a post and/or reposts it once it
+   gets `min_likes` likes in a window; `get_draft` shows both (`repeat`, `auto_plug`). No
    confirmation needed: do it and say what was queued. Move a time with `bulk_deliveries`
    `reschedule`, never cancel and re-create; cancel with `cancel_scheduled` (the post returns to drafts).
 7. **Calendar.** "My calendar" / "what's scheduled" is Postory's: `list_scheduled` (`since`/`until`; `include` adds
