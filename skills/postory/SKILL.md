@@ -46,7 +46,11 @@ Each tool's own description has its arguments and answers; this skill says which
    YouTube video's `title`, `privacy_status` and `made_for_kids` (required before it can go out), `tags`,
    `category_id`, `notify_subscribers`, `has_paid_product_placement`, and its cover `thumbnail_media_id`: the `id` of a
    JPEG or PNG from `list_media_library` (`type=image`; `save_media_to_library` adds a draft's image). The draft's
-   `validation.issues` name a required setting still unset (`setting_required`).
+   `validation.issues` name a required setting still unset (`setting_required`). A field marked `x-postory-options`
+   takes one of the account's own choices (a board): `get_platform_rules` with its `connection_id` lists them in
+   `account_choices`; `create_account_choice` makes a new one, public on the user's account, only when they ask. A
+   field the creator picks on Postory's review screen is no setting (`creator_preview`; `get_platform_rules` names them
+   in `creator_choices`): scheduling answers that screen's `preview_url` for the user to open.
    Too long for one post: a thread of `parts`, never a cut. Drafts reach no one, so save them
    without asking; the user edits them in Postory too. Helpers: `get_platform_rules` (what a post on a network may
    hold), `get_voice_profile` (the user's writing profile: who they are and their topics, and their own writing
