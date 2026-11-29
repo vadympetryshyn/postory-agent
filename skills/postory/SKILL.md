@@ -95,6 +95,11 @@ Each tool's own description has its arguments and answers; this skill says which
    gets `min_likes` likes in a window; `get_draft` shows both (`repeat`, `auto_plug`). No
    confirmation needed: do it and say what was queued. Move a time with `bulk_deliveries`
    `reschedule`, never cancel and re-create; cancel with `cancel_scheduled` (the post returns to drafts).
+   **RSS feeds** (Settings → Feeds): `preview_feed` reads a URL, `create_feed` follows it for chosen accounts; each
+   new article becomes a Studio draft (one Studio message's credits each) in `draft` or `queue` mode, or is
+   scheduled automatically in `auto_publish` (needs the publish permission). `list_feeds`, `get_feed` (each item's
+   draft `post_id`), `update_feed` (`is_active` false stops it), `check_feed` (read now), `delete_feed` (its drafts
+   stay) — only when the user asks.
 7. **Calendar.** "My calendar" / "what's scheduled" is Postory's: `list_scheduled` (`since`/`until`; `include` adds
    the dated drafts and what went out) merges every account when none is named and there is no default; so do
    `list_posts`, `list_replies` and the three searches (every account with an archive, each row naming its account,
