@@ -56,11 +56,14 @@ Each tool's own description has its arguments and answers; this skill says which
    `format.thread`), in its `languages`, and follow its `instructions` as the user's own and its `skills` too (each
    one's instructions from `list_skills`). **A skill** ("apply my skill Hook first to this"): `list_skills` gives
    the instructions the user saved in Postory; apply them to the text yourself. `generate_image` takes `skill` too.
-   `save_skill` creates or changes one, `delete_skill` removes one (only when the user asks).
+   `save_skill` creates or changes one, `delete_skill` removes one (only when the user asks). **AI instructions**
+   (Settings → AI instructions and each account's page): `get_instructions` shows them, `update_instructions`
+   changes only the fields sent (only when the user asks).
 3. **Edit and remove.** `list_drafts` finds saved posts, `get_draft` reads one whole, `update_draft` changes it (send
-   back every part to keep, with its `id`). "Remove" or "delete" means `archive_draft` (restorable from Postory's
-   Archive); several: `bulk_drafts`. No tool deletes for good: asked to delete permanently, tell the user only they
-   can, by hand in the Postory Archive, and give the archive_url from its answer. A scheduled post: `cancel_scheduled`
+   back every part to keep, with its `id`); `duplicate_draft` copies any post, its media, alt text and labels too,
+   into a new draft. "Remove" or "delete" means `archive_draft` (`restore_draft` brings back one that never went
+   out); several: `bulk_drafts`. No tool deletes for good: asked to delete one that never went out permanently, tell
+   the user only they can, by hand in the Postory Archive, and give the archive_url from its answer. A scheduled post: `cancel_scheduled`
    first.
 4. **Images.** The user's images in this chat: `attach_media_from_chat` right after `create_draft`. From their
    library: `list_media_library` (files and folders), then `attach_media_from_library`; `save_media_to_library` keeps
