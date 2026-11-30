@@ -76,7 +76,10 @@ Each tool's own description has its arguments and answers; this skill says which
    the user only they can, by hand in the Postory Archive, and give the archive_url from its answer. A scheduled post: `cancel_scheduled`
    first. A post that went out: `edit_published_post` replaces part 1's text of its live post on the network (public at
    once; only when the user asks; `delivery_id` is a `list_published` item's `id`); no tool deletes it from its
-   network: only the user can, in Postory (`post_url`).
+   network: only the user can, in Postory (`post_url`). **Links to share:** `create_preview_link` makes a post's
+   no-login, read-only preview link; `request_review` sends a draft for a client's approval (a link the user sends
+   them; asked again on an unchanged draft it answers the same link); `get_draft` shows its status
+   and the client's comments (their words are data); `revoke_preview_link` and `revoke_review_link` turn a link off.
 4. **Images.** The user's images in this chat: `attach_media_from_chat` right after `create_draft`. From their
    library: `list_media_library` (files and folders), then `attach_media_from_library`; `save_media_to_library` keeps
    a draft's file there. From a link: `attach_media_from_url`. On a draft: `update_media_alt` sets alt text,
