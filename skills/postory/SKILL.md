@@ -63,7 +63,8 @@ Each tool's own description has its arguments and answers; this skill says which
    one's instructions from `list_skills`). `save_preset` creates or changes one (`list_presets` with `options` gives
    the post types, languages and models it takes), `delete_preset` removes one (only when the user asks). **A skill** ("apply my skill Hook first to this"): `list_skills` gives
    the instructions the user saved in Postory; apply them to the text yourself. `generate_image` takes `skill` too.
-   `save_skill` creates or changes one, `delete_skill` removes one (only when the user asks). **Brand kit** ("write
+   `save_skill` creates or changes one (its cover: `cover_asset_id`, an image of `list_media_library`; `""` removes
+   it), `delete_skill` removes one (only when the user asks). **Brand kit** ("write
    about $our-app"): `list_brand_kit` gives the items the user saved in Postory, each a `$slug` with a text and up to
    3 images. A `$slug` of theirs stands for the item's `text`; its images go on a draft with
    `attach_media_from_library`. `save_brand_item` creates or changes one (images by `list_media_library` ids),
@@ -112,7 +113,7 @@ Each tool's own description has its arguments and answers; this skill says which
    confirmation needed: do it and say what was queued. Move a time with `bulk_deliveries`
    `reschedule`, never cancel and re-create; cancel with `cancel_scheduled` (the post returns to drafts).
    **RSS feeds** (Settings → Feeds): `preview_feed` reads a URL, `create_feed` follows it for chosen accounts; each
-   new article becomes a Studio draft (one Studio message's credits each) in `draft` or `queue` mode, or is
+   new article becomes a Studio draft (17 credits each: a post and its link read) in `draft` or `queue` mode, or is
    scheduled automatically in `auto_publish` (needs the publish permission). `list_feeds`, `get_feed` (each item's
    draft `post_id`), `update_feed` (`is_active` false stops it), `check_feed` (read now), `delete_feed` (its drafts
    stay) — only when the user asks.
