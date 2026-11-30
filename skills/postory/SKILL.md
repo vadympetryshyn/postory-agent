@@ -63,7 +63,11 @@ Each tool's own description has its arguments and answers; this skill says which
    one's instructions from `list_skills`). `save_preset` creates or changes one (`list_presets` with `options` gives
    the post types, languages and models it takes), `delete_preset` removes one (only when the user asks). **A skill** ("apply my skill Hook first to this"): `list_skills` gives
    the instructions the user saved in Postory; apply them to the text yourself. `generate_image` takes `skill` too.
-   `save_skill` creates or changes one, `delete_skill` removes one (only when the user asks). **AI instructions**
+   `save_skill` creates or changes one, `delete_skill` removes one (only when the user asks). **Brand kit** ("write
+   about $our-app"): `list_brand_kit` gives the items the user saved in Postory, each a `$slug` with a text and up to
+   3 images. A `$slug` of theirs stands for the item's `text`; its images go on a draft with
+   `attach_media_from_library`. `save_brand_item` creates or changes one (images by `list_media_library` ids),
+   `delete_brand_item` removes one, its images stay in the library (only when the user asks). **AI instructions**
    (Settings → AI instructions and each account's page): `get_instructions` shows them, each account's bio,
    writing profile and posting language too; `update_instructions` changes only the fields sent (only when the
    user asks). **Notifications** (Settings → Notifications): `get_me`'s `notifications` shows which Postory emails
