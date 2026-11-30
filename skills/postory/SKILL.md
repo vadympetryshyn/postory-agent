@@ -36,7 +36,8 @@ Each tool's own description has its arguments and answers; this skill says which
 ## Workflow
 
 1. **Accounts first.** `list_accounts`: ids, `label`s, per-account limits and the default. With 2+ accounts, no
-   default and none named, ask which, one option per `label`; offer `set_default_account`.
+   default and none named, ask which, one option per `label`; offer `set_default_account`. No tool disconnects an
+   account: the user does, at its `manage_url`.
 2. **Write.** One post = one `create_draft`, every account it goes to in `connection_ids` (one draft for all of
    them); `versions` only for an account whose text differs. Several posts: ONE `create_draft` with `posts` (up to
    10, each its own `parts`, and `scheduled_at`, accounts, labels or first comment where they differ), never one
@@ -65,7 +66,9 @@ Each tool's own description has its arguments and answers; this skill says which
    `save_skill` creates or changes one, `delete_skill` removes one (only when the user asks). **AI instructions**
    (Settings → AI instructions and each account's page): `get_instructions` shows them, each account's bio,
    writing profile and posting language too; `update_instructions` changes only the fields sent (only when the
-   user asks).
+   user asks). **Notifications** (Settings → Notifications): `get_me`'s `notifications` shows which Postory emails
+   and Telegram alerts the user gets; `update_notification_settings` turns them on or off (only when the user
+   asks); linking Telegram is the user's, at its `settings_url`.
 3. **Edit and remove.** `list_drafts` finds saved posts, `get_draft` reads one whole, `update_draft` changes it (send
    back every part to keep, with its `id`; `labels` tags it by name); `list_labels`, `save_label` (a new label with
    its colour, or a rename or recolour) and `delete_label` (it leaves its posts, the posts stay) manage the user's
