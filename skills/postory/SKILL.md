@@ -1,6 +1,6 @@
 ---
 name: postory
-description: Draft, schedule and publish posts on X, Threads, Bluesky, LinkedIn, Mastodon and Telegram through Postory — the user's Postory calendar, scheduled posts, drafts, media library and AI images, one post for several accounts, publish-now with the user's yes, answering replies, and post stats. Use when the user asks to write, plan, schedule, publish or review their social media posts, asks what is on their calendar or scheduled, or names Postory.
+description: Draft, schedule and publish posts on X, Threads, Bluesky, LinkedIn, YouTube, Mastodon and Telegram through Postory — the user's Postory calendar, scheduled posts, drafts, media library and AI images, one post for several accounts, publish-now with the user's yes, answering replies, and post stats. Use when the user asks to write, plan, schedule, publish or review their social media posts, asks what is on their calendar or scheduled, or names Postory.
 license: Proprietary
 metadata:
   homepage: https://postory.io/features/mcp
@@ -9,7 +9,7 @@ metadata:
 
 # Postory
 
-Postory holds the user's X, Threads, Bluesky, LinkedIn, Mastodon and Telegram accounts, drafts, calendar and media library, and post stats
+Postory holds the user's X, Threads, Bluesky, LinkedIn, YouTube, Mastodon and Telegram accounts, drafts, calendar and media library, and post stats
 for X, Threads and Bluesky (an account on another network has no stats, data refresh or replies: `list_accounts`
 says).
 
