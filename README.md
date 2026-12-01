@@ -7,6 +7,7 @@ your Postory account on X, Threads, Bluesky, LinkedIn, YouTube, Mastodon and Tel
 stats. Before publishing now or sending replies, your agent shows you the text and asks in the chat (turn on “Manually
 approve publishing in Postory” to approve on a Postory page instead). Scheduling does not ask: scheduled posts, repeats,
 Auto-plug follow-ups and auto-publishing RSS feeds go out later with no further yes; you can cancel or switch them off.
+Your agent writes posts itself, free to save; ask for Postory's AI to write one and it spends credits.
 
 ## Fastest way: let your agent install it
 
