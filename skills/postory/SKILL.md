@@ -136,7 +136,10 @@ Each tool's own description has its arguments and answers; this skill says which
     `list_posts` to rank posts, `get_post_stats` for one post; by words: `search_posts`, `search_replies`,
     `search_replies_by_parent` (posts the user replied to). `days=N` is today and the N-1 days before on the
     user's timezone, the same posts on every read. A read of data over an hour old refreshes the account
-    first for 1 credit, and its `freshness` says so; under an hour old it is free.
+    first for 1 credit, and its `freshness` says so; under an hour old it is free. Reads of the user's own replies
+    (`list_replies`, `search_replies`, `search_replies_by_parent`) are never refreshed and free:
+    `freshness.newest_saved_reply_at` dates the newest saved reply (per account when several were read); others
+    may be missing, so an empty answer does not mean there were none.
     `views_available: false`: that network shows no view counts. `get_archive_summary`: what Postory holds per
     account and how fresh. A refresh on the user's ask: `preflight_import` prices it, `start_import` runs it (the
     same 1 credit), `get_import_run` follows it, `list_import_runs` lists past ones, `cancel_import` stops one.
