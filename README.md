@@ -4,7 +4,9 @@
 [Postory](https://postory.io) to Claude Code, Codex, Cursor, Gemini CLI, Grok Build and any other agent that reads
 skills. Ask in plain words ("write three posts about our launch and schedule them next week") and your agent does it in
 your Postory account on X, Threads, Bluesky, LinkedIn, YouTube, Mastodon and Telegram: drafts, scheduling, images, your calendar, replies and post
-stats. Nothing is published without your yes in the chat.
+stats. Before publishing now or sending replies, your agent shows you the text and asks in the chat (turn on “Manually
+approve publishing in Postory” to approve on a Postory page instead). Scheduling does not ask: scheduled posts, repeats,
+Auto-plug follow-ups and auto-publishing RSS feeds go out later with no further yes; you can cancel or switch them off.
 
 ## Fastest way: let your agent install it
 
@@ -49,7 +51,8 @@ see the step-by-step guides at <https://postory.io/features/mcp>.
 
 - **The Postory connection:** the hosted server `https://postory.io/mcp` (you sign in to Postory in the browser; no key,
   nothing to run locally). It gives your agent the Postory tools.
-- **The `postory` skill:** tells your agent which tool to use when, and the rules (nothing goes out without your yes).
+- **The `postory` skill:** tells your agent which tool to use when, and the rules (such as asking you
+  before it publishes now or sends replies).
 - **Four slash commands:** `/postory:plan-week`, `/postory:reply-inbox`, `/postory:weekly-review`, `/postory:daily-brief`.
 
 ## Install, by agent
