@@ -54,7 +54,7 @@ see the step-by-step guides at <https://postory.io/features/mcp>.
   nothing to run locally). It gives your agent the Postory tools.
 - **The `postory` skill:** tells your agent which tool to use when, and the rules (such as asking you
   before it publishes now or sends replies).
-- **Four slash commands:** `/postory:plan-week`, `/postory:reply-inbox`, `/postory:weekly-review`, `/postory:daily-brief`.
+- **Three slash commands:** `/postory:plan-week`, `/postory:reply-inbox`, `/postory:daily-brief`.
 
 ## Install, by agent
 

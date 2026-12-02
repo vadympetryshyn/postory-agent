@@ -1,6 +1,6 @@
 ---
 name: postory
-description: Draft, schedule and publish posts on X, Threads, Bluesky, LinkedIn, YouTube, Mastodon and Telegram through Postory — the user's Postory calendar, scheduled posts, drafts, media library and AI images, posts written by Postory's AI when asked, one post for several accounts, publish-now with the user's yes, answering replies, and post stats. Use when the user asks to write, plan, schedule, publish or review their social media posts, asks what is on their calendar or scheduled, or names Postory.
+description: Draft, schedule and publish posts on X, Threads, Bluesky, LinkedIn, YouTube, Mastodon and Telegram through Postory — the user's Postory calendar, scheduled posts, drafts, media library and AI images, posts written by Postory's AI when asked, one post for several accounts, publish-now with the user's yes, answering replies, and post stats. Use when the user asks to write, plan, schedule or publish their social media posts, asks for their post stats, asks what is on their calendar or scheduled, or names Postory.
 license: Proprietary
 metadata:
   homepage: https://postory.io/features/mcp
@@ -80,7 +80,9 @@ Each tool's own description has its arguments and answers; this skill says which
    writing profile and posting language too; `update_instructions` changes only the fields sent (only when the
    user asks). **Notifications** (Settings → Notifications): `get_me`'s `notifications` shows which Postory emails
    and Telegram alerts the user gets; `update_notification_settings` turns them on or off (only when the user
-   asks); linking Telegram is the user's, at its `settings_url`.
+   asks); linking Telegram is the user's, at its `settings_url`. **Help:** asked to report a Postory bug or
+   request a feature, `send_feedback` sends it to the Postory team (`kind` bug, feature or feedback; text only;
+   only when the user asks); say it was sent, and that an approved feature request can be live in 1-7 days.
 3. **Edit and remove.** `list_drafts` finds saved posts, `get_draft` reads one whole, `update_draft` changes it (send
    back every part to keep, with its `id`; `labels` tags it by name); `list_labels`, `save_label` (a new label with
    its colour, or a rename or recolour) and `delete_label` (it leaves its posts, the posts stay) manage the user's
