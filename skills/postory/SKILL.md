@@ -80,9 +80,10 @@ Each tool's own description has its arguments and answers; this skill says which
    writing profile and posting language too; `update_instructions` changes only the fields sent (only when the
    user asks). **Notifications** (Settings → Notifications): `get_me`'s `notifications` shows which Postory emails
    and Telegram alerts the user gets; `update_notification_settings` turns them on or off (only when the user
-   asks); linking Telegram is the user's, at its `settings_url`. **Help:** asked to report a Postory bug or
-   request a feature, `send_feedback` sends it to the Postory team (`kind` bug, feature or feedback; text only;
-   only when the user asks); say it was sent, and that an approved feature request can be live in 1-7 days.
+   asks); linking Telegram is the user's, at its `settings_url`. **Help:** asked to report a Postory bug,
+   request a feature or write to Postory support (a payment, credits or account problem), `send_feedback` sends it
+   to the Postory team (`kind` bug, feature, support or feedback; text only; only when the user asks); say it was
+   sent, that support replies by email, and that an approved feature request can be live in 1-7 days.
 3. **Edit and remove.** `list_drafts` finds saved posts, `get_draft` reads one whole, `update_draft` changes it (send
    back every part to keep, with its `id`; `labels` tags it by name); `list_labels`, `save_label` (a new label with
    its colour, or a rename or recolour) and `delete_label` (it leaves its posts, the posts stay) manage the user's
