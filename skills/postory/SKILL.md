@@ -157,6 +157,14 @@ Each tool's own description has its arguments and answers; this skill says which
 11. **Webhooks** (signed events to the user's URL: published, failed, scheduled, reply received, import done):
     `create_webhook` (its `whsec_` secret shows once), then `test_webhook`; `list_webhooks`, `get_webhook`,
     `list_webhook_deliveries`, `update_webhook`, `rotate_webhook_secret`, `delete_webhook`.
+12. **Tool connectors** (outside services the user connects to Postory's own chat, which reads them for posts:
+    Notion, Canva, Airtable, Miro, Trello, beehiiv, Descript, Zapier, any HTTPS MCP server; Settings → Connectors).
+    You only manage them; their tools are not callable here (an AI app connects to those services itself).
+    `list_tool_connectors` (connections, their tools' `policy`, the `catalog`); `get_tool_connector_link` gives the
+    link where the user connects one, signing in to that service in the browser; `update_tool_connector` turns one
+    on or off, renames it or sets a tool's policy (always, ask, off); `always` on a tool that can write, and
+    approving a `review` (a tool changed), are the user's own, in Settings → Connectors; `disconnect_tool_connector`
+    only when the user asks; `list_tool_connector_activity` lists the chat's calls to them.
 
 ## Rules
 
@@ -169,7 +177,8 @@ Each tool's own description has its arguments and answers; this skill says which
   Postory's AI writes (saving one you wrote is free), and each refresh of an account's data (1 credit on every network; reads and `start_import` within an hour of the
   last refresh are free).
 - A schedule answer (and `list_scheduled`) with `credits_outlook`: the balance will not pay for every queued post,
-  so those from `first_held_at` on will be held; tell the user and offer `buy_url`.
+  and `covered` counts those it can pay for. Cheaper later posts may still go out after `first_held_at`; tell the user
+  how many will be held and offer `buy_url` only if present.
 - `held_for_credits` on `list_scheduled` or `get_publish_status`: deliveries still held for credits (rows marked
   `held_for_credits: true`); offer `buy_url`; once the user has credits, `schedule_draft` each of its `deliveries`
   again with its `post_id` AND `connection_id` and a new time (`allow_republish=true` where `republish: true`).
