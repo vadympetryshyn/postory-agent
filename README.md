@@ -45,8 +45,9 @@ If you ask a Postory question before signing in, your agent tells you the same s
 | Grok Build | the plugin: Postory connection, skill and commands |
 | Any agent that reads skills | the skill, plus the Postory connection you add |
 
-**ChatGPT, Claude.ai and other chat apps do not use this plugin.** They connect with one URL, `https://postory.io/mcp`:
-see the step-by-step guides at <https://postory.io/features/mcp>.
+**ChatGPT, Claude.ai and other chat apps do not use this plugin.** Claude.ai and Claude Desktop connect from Claude's
+connector directory: open <https://claude.ai/directory/postory> (or Plugins, search "Postory") and click Connect. Other chat
+apps connect with one URL, `https://postory.io/mcp`. Step-by-step guides: <https://postory.io/features/mcp>.
 
 ## What is inside
 
