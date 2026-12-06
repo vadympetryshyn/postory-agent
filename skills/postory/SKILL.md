@@ -61,7 +61,7 @@ Each tool's own description has its arguments and answers; this skill says which
    `max_credits` caps the run; nothing saved costs nothing. Their words may schedule its new posts, never
    publish now. `queued` or `running`: `get_generation` until it ends; `needs_input`: show its `message` and
    answer with `reply_to`, which also edits its drafts. Uploaded videos are put on posts, not watched. Helpers: `get_platform_rules` (what a post on a network may
-   hold), `get_voice_profile` (the user's writing profile: who they are and their topics, and their own writing
+   hold), `list_networks` (the networks Postory posts to now), `get_voice_profile` (the user's writing profile: who they are and their topics, and their own writing
    instructions, which you follow; its counters and best recent posts are examples; `refresh_voice_profile` rebuilds
    it for 1 credit only when the user asks: price first, then the `confirmation_token` after their yes), `search_mentions` (the exact
    handle to @-mention). **A preset** ("use my preset Launch"): `list_presets` with its name gives the posting setup
