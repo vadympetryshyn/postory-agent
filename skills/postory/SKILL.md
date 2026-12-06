@@ -54,28 +54,24 @@ Each tool's own description has its arguments and answers; this skill says which
    in `creator_choices`): scheduling answers that screen's `preview_url` for the user to open.
    Too long for one post: a thread of `parts`, never a cut. Drafts reach no one, so save them
    without asking; the user edits them in Postory too. **Written by Postory's AI** (paid): `generate_post`,
-   only when the user asks that Postory write ("have Postory write it", with their skill, preset or a Postory
-   AI image) or in an automation with no model of its own; a text already written, theirs or yours, is
-   `create_draft`, with no AI charge. Pass their words as said in `request`; a field wins over the words, the
-   words over the preset. `list_generation_options` has the models, post types, languages and prices;
+   only when the user asks that Postory write ("have Postory write it", with their skill or a Postory AI
+   image) or in an automation with no model of its own; a text already written, theirs or yours, is
+   `create_draft`, with no AI charge. Pass their words as said in `request`; a field wins over the words.
+   `list_generation_options` has the models, post types, languages and prices;
    `max_credits` caps the run; nothing saved costs nothing. Their words may schedule its new posts, never
    publish now. `queued` or `running`: `get_generation` until it ends; `needs_input`: show its `message` and
    answer with `reply_to`, which also edits its drafts. Uploaded videos are put on posts, not watched. Helpers: `get_platform_rules` (what a post on a network may
    hold), `list_networks` (the networks Postory posts to now), `get_voice_profile` (the user's writing profile: who they are and their topics, and their own writing
    instructions, which you follow; its counters and best recent posts are examples; `refresh_voice_profile` rebuilds
    it for 1 credit only when the user asks: price first, then the `confirmation_token` after their yes), `search_mentions` (the exact
-   handle to @-mention). **A preset** ("use my preset Launch"): `list_presets` with its name gives the posting setup
-   the user saved in Postory: write for its `connection_ids`, within `format.max_chars` (a thread when
-   `format.thread`), in its `languages`, and follow its `instructions` as the user's own and its `skills` too (each
-   one's instructions from `list_skills` with its slug). `save_preset` creates or changes one (`list_presets` with `options` gives
-   the post types, languages and models it takes), `delete_preset` removes one (only when the user asks). **A skill** ("apply my skill Hook first to this"): `list_skills` with its slug gives
+   handle to @-mention). **A skill** ("apply my skill Hook first to this"): `list_skills` with its slug gives
    the instructions the user saved in Postory; apply them to the text yourself. `generate_image` takes `skill` too.
    `save_skill` creates or changes one (its cover: `cover_asset_id`, an image of `list_media_library`; `""` removes
-   it), `delete_skill` removes one (only when the user asks). **Brand kit** ("write
-   about $our-app"): `list_brand_kit` gives the items the user saved in Postory, each a `$slug` with a text and up to
-   3 images. A `$slug` of theirs stands for the item's `text`; its images go on a draft with
-   `attach_media_from_library`. `save_brand_item` creates or changes one (images by `list_media_library` ids),
-   `delete_brand_item` removes one, its images stay in the library (only when the user asks). **AI instructions**
+   it), `delete_skill` removes one (only when the user asks). **Elements** ("write
+   about @our-app"): `list_elements` gives the items the user saved in Postory, each an `@slug` with a category, a
+   text and up to 4 files. An `@slug` of theirs stands for the item's `text`; its images go on a draft with
+   `attach_media_from_library`. `save_element` creates or changes one (files by `list_media_library` ids),
+   `delete_element` removes one, its images stay in the library (only when the user asks). **AI instructions**
    (Settings → AI instructions and each account's page): `get_instructions` shows them, each account's bio,
    writing profile and posting language too; `update_instructions` changes only the fields sent (only when the
    user asks). **Notifications** (Settings → Notifications): `get_me`'s `notifications` shows which Postory emails
@@ -110,6 +106,12 @@ Each tool's own description has its arguments and answers; this skill says which
    `confirmation_token` (it goes on the draft part `post_id`, or the library); `pending`: `get_image_generation`.
    Charged only for an image made. A new video clip: `generate_video` where the app offers it, the same two calls
    (tell the user the price and that it takes 1-5 minutes); `pending`: `get_video_generation` again until it is done.
+   Join, trim or cut the user's videos: `edit_video` (parts in order, each a library or draft video, whole or its
+   seconds `start`-`end`; free, no confirmation; copied, never re-encoded: a start moves to the nearest key frame,
+   videos of another frame size, sound or codec end `failed`).
+   A video below 1080p recreated in 1080p: `upscale_video` (paid, the same two calls; the price of every upscaler).
+   A still of a video at a moment (a start frame for the next clip): `save_video_frame` (`video_id`, `at_seconds`;
+   free, at once) saves it to the library as an image.
 5. **Time.** Times the user says are their local time. Pass `scheduled_at` with its UTC offset
    (`2026-11-23T10:00:00+01:00`); the user's Postory time zone is `timezone` in `list_accounts` and `get_me`, and
    answers carry `scheduled_at_local` beside each UTC time. Give times back to the user in that zone.
