@@ -76,10 +76,7 @@ Each tool's own description has its arguments and answers; this skill says which
    writing profile and posting language too; `update_instructions` changes only the fields sent (only when the
    user asks). **Notifications** (Settings → Notifications): `get_me`'s `notifications` shows which Postory emails
    and Telegram alerts the user gets; `update_notification_settings` turns them on or off (only when the user
-   asks); linking Telegram is the user's, at its `settings_url`. **Renewals:** `get_me`'s `storage` (paid library
-   space) and `channels` (each channel past the first) renew every 30 days for credits; `set_renewal` cancels
-   (what was paid stays until `paid_until`, nothing refunded) or resumes one, only when the user asks; after the
-   period ends the user buys it again in Postory (`manage_url`). **Help:** asked to report a Postory bug,
+   asks); linking Telegram is the user's, at its `settings_url`. **Help:** asked to report a Postory bug,
    request a feature or write to Postory support (a payment, credits or account problem), `send_feedback` sends it
    to the Postory team (`kind` bug, feature, support or feedback; text only; only when the user asks); say it was
    sent, that support replies by email, and that an approved feature request can be live in 1-7 days.
