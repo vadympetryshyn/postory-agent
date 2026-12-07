@@ -57,6 +57,7 @@ Each tool's own description has its arguments and answers; this skill says which
    only when the user asks that Postory write ("have Postory write it", with their skill or a Postory AI
    image) or in an automation with no model of its own; a text already written, theirs or yours, is
    `create_draft`, with no AI charge. Pass their words as said in `request`; a field wins over the words.
+   A document to write from (PDF, DOCX, TXT, MD): its https link in `documents`, or its text in `sources`.
    `list_generation_options` has the models, post types, languages and prices;
    `max_credits` caps the run; nothing saved costs nothing. Their words may schedule its new posts, never
    publish now. `queued` or `running`: `get_generation` until it ends; `needs_input`: show its `message` and
@@ -113,6 +114,8 @@ Each tool's own description has its arguments and answers; this skill says which
    seconds `start`-`end`; free, no confirmation; copied, never re-encoded: a start moves to the nearest key frame,
    videos of another frame size, sound or codec end `failed`).
    A video below 1080p recreated in 1080p: `upscale_video` (paid, the same two calls; the price of every upscaler).
+   Something inside a video changed, its motion and sound kept (swap, add, remove, restyle; a photo of who or what
+   goes in): `change_video` (paid, the same two calls; `flux` words only, `kling` with photos).
    A still of a video at a moment (a start frame for the next clip): `save_video_frame` (`video_id`, `at_seconds`;
    free, at once) saves it to the library as an image.
 5. **Time.** Times the user says are their local time. Pass `scheduled_at` with its UTC offset

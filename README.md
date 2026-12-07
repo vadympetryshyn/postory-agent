@@ -55,6 +55,9 @@ apps connect with one URL, `https://postory.io/mcp`. Step-by-step guides: <https
   nothing to run locally). It gives your agent the Postory tools.
 - **The `postory` skill:** tells your agent which tool to use when, and the rules (such as asking you
   before it publishes now or sends replies).
+- **The `postory-video` skill:** plans and writes AI videos and pictures like a director (a shot plan with the odds,
+  prompts each model reads well, Elements for faces and products, a cheap draft, then 1080p) and makes them with the
+  Postory tools. It is the Postory Agent's own Video Director, kept in step with Postory's models.
 - **Three slash commands:** `/postory:plan-week`, `/postory:reply-inbox`, `/postory:daily-brief`.
 
 ## Install, by agent
