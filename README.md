@@ -148,7 +148,8 @@ marketplace and updates the plugin in the background after startup:
 ## Without a plugin
 
 The HTTP API (`https://postory.io/docs/api`, a `pst_` key from Postory Settings → API keys) reaches the same operations
-with the same permissions, limits and credit prices.
+with the same permissions, limits and credit prices. A key is its own consent: with its publish permission on, it
+publishes and replies without asking, over the API and over MCP.
 
 ## For maintainers
 
