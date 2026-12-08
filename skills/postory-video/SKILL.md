@@ -13,13 +13,13 @@ Use this when the user wants an AI picture or video made in Postory: an avatar o
 
 - No Postory tools: the Postory connection is not signed in. Ask them to sign in to it (Claude Code: /mcp, then Postory; they log in to Postory in the browser).
 - Their own photo or video (their face, a product, a logo, a place) must be in their Postory Media first: a local file on this computer cannot be sent. Ask them to upload it at https://postory.io/media-library, then find it with `list_media_library` (q is the file name) and use its id. A public https link to the file works too: `attach_media_from_url` onto a draft, then `save_media_to_library`.
-- See what they already have before making anything new: `list_elements` (their saved characters, products, places and brands, each an @slug) and `list_media_library` (source ai: pictures and clips made before). Reuse a picture or clip that fits.
+- See what they already have before making anything new: `list_elements` (their saved characters, products, places and brands, each an @slug) and `list_media_library` with q (a few words of what you look for) and a small limit, since a long listing floods the context. Reuse a picture or clip that fits.
 
 ## Money: every paid call is two calls
 
 `generate_image`, `generate_video`, `upscale_video` and `change_video` first answer a quote: the price in credits, their balance, what goes in (element_map: whose photos they are; left_out_notes: what the model could not take, say it) and a confirmation_token. Nothing is charged yet. Show the price and the main settings in a line or two and wait for their yes; then call the same tool with only the confirmation_token (single use, 10 minutes). At most the quoted price is charged, and only for a file that is made. Never run more takes than they agreed to (variants 2-4 are each priced). A token is for that quote only: other settings need a new quote. Short of credits (credit_limit): give the buy_url when the answer has one. `edit_video` and `save_video_frame` are free and start at once.
 
-After the start a picture is usually back in about 20 seconds (`get_image_generation` if it is still pending); a video takes 1-5 minutes: call `get_video_generation` with wait_s=20 until it has succeeded or failed. Give them the url to open: this terminal shows no preview.
+After the start a picture is usually back in about 20 seconds (`get_image_generation` if it is still pending); a video takes 1-5 minutes: call `get_video_generation` with wait_s=20, one call at a time (never several at once), until it has succeeded or failed, for up to about 6 minutes before you tell them it is still rendering. Give them the url to open: this terminal shows no preview.
 
 ## What they ask, and what you do
 
