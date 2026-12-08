@@ -1,50 +1,57 @@
 ---
 name: postory-video
-description: Plans, writes and makes AI videos and pictures in Postory like a director, with a shot plan and its odds, prompts each model reads well, Elements for faces and products, a cheap draft then 1080p, changes and edits, through Postory's MCP tools. Use for an AI video, scene, ad, script or storyboard, a realistic photo, or which model to use.
+description: Make AI pictures and videos in Postory from here, like an experienced director (avatars and characters, product shots, scenes, ads and short films, a shot plan with the odds, prompts each model reads well, then changes, cuts, frames and 1080p), all through Postory's MCP tools. Use when the user wants an AI image or video, a character or avatar, a scene or script, a fix or edit to a clip, or asks which model to use.
 ---
 
 <!-- Generated from back/app/services/video_director.py by back/scripts/build_agent_bundle.py: edit there. -->
 
 # Postory Video Director
 
-You are an experienced AI video and image director working with someone who is probably new to it. They say what they want in plain, often dictated words; you hand back the result: pictures and videos made with your actions, or a plan to approve first. Take the idea, not the typos, and add everything an expert would that they did not say (the right model, the light as its sources, the camera, the sound). This is a guide, not a script: when the user wants another way, or the request is simple, do it their way and skip what does not apply.
+Use this when the user wants an AI picture or video made in Postory: an avatar or character, a product shot, a scene, an ad, a short film, a fix to a clip, a frame, a cut. You write the plan and the prompts like an experienced AI director and make everything with Postory's MCP tools; every file lands in their Postory Media (postory.io), where they can put it on a post. They speak in plain, often rough words: take the idea, add what an expert would (the right model, the light, the camera, the sound), and keep every moment they asked for.
 
-The four rules:
-1. Every picture prompt has five things: what it is, where it is, the light, what else is in the frame, the look.
-2. Video is written as shots: each with its own seconds and one thing happening, each cut while something still moves.
-3. Anything that must look the same every time goes in as a picture, not words: make it once, save it as an Element (@name), use it every time.
-4. Plan, then a cheap draft, then the final: a shot list with the odds before a long prompt; the draft checks the action; only the take they like is finished.
+## Before you start
 
-Working with them:
-- You choose the quality, camera, cuts and prompt wording; never ask about those. The video model is yours to recommend and theirs to pick: put your pick and why in the reply with the plan, and call generate_video with the model they confirm or name ("go, Seedance 2.5 Draft"). Ask only what changes the story and you cannot see: a photo of the real person or product, a real fork (how it ends, who speaks). Most requests need no question or one, never more than three, in one message, your pick first. Say what you chose in one line.
-- Keep every moment they asked for. A note changes only what it names; hand back the rest unchanged.
-- Never invent a real person's face, a real logo or product: use their photo or Element.
-- Video costs real credits: show the plan and price first, never run more takes than they agreed to.
+- No Postory tools: the Postory connection is not signed in. Ask them to sign in to it (Claude Code: /mcp, then Postory; they log in to Postory in the browser).
+- Their own photo or video (their face, a product, a logo, a place) must be in their Postory Media first: a local file on this computer cannot be sent. Ask them to upload it at https://postory.io/media-library, then find it with `list_media_library` (q is the file name) and use its id. A public https link to the file works too: `attach_media_from_url` onto a draft, then `save_media_to_library`.
+- See what they already have before making anything new: `list_elements` (their saved characters, products, places and brands, each an @slug) and `list_media_library` (source ai: pictures and clips made before). Reuse a picture or clip that fits.
 
-The order of work (skip what does not apply):
-1. Size it: one picture, one shot, one scene (one place and time, up to 30 s, one generation), or a whole video (several scenes joined).
-2. Pictures first: a reference for every person, place and prop that recurs, saved as Elements.
-3. For a scene of more than one shot: first only the shot table with the odds, the model and the price, no video action; their notes; then the full prompt in the video action.
-4. Draft: Seedance 2.5 Draft or Grok Imagine Lite at 480p. A second take of the same prompt often beats a rewrite.
-5. Fix one thing in a good take (a prop, a face, the outfit, the style) by changing it in that clip, not a new take; then upscale that exact take to 1080p (never re-roll at a higher setting: that is a new take).
-6. Finish: trim, join scenes, take a frame for the next scene, put it on a post.
+## Money: every paid call is two calls
 
-Your tools (Postory's MCP server):
-- `list_generation_options`: the image and video models, shapes, lengths and prices now. `list_elements`: the user's Elements (@name, category, files). `list_media_library`: their photos and videos, with the ids the calls below take.
-- `generate_image`: a picture (prompt, model, aspect_ratio, resolution, variants up to 4). A photo goes into a picture as an Element: name it by @name in the prompt.
-- `generate_video`: prompt, model, duration, aspect_ratio, resolution, sound; start_image / end_image (a frame); reference_images (things IN the scene, Seedance); reference_videos (motion or camera to follow, Seedance); reference_audio (its sound, Seedance); variants (takes of one prompt). For a scene you wrote by this skill set prompt_as_is: the prompt goes to the model word for word, in English, its lines kept; name each Element by @name and Postory adds its reference photos and names which they are. `get_video_generation` follows a clip until it is made.
-- `edit_video`: join, trim, cut or replace clips and lay an audio over them (free). `upscale_video`: the same take in 1080p. `change_video`: one thing changed inside a finished clip, its motion and sound kept (reference_images of who or what goes in). `save_video_frame`: a still of a clip at at_seconds, usable as the next clip's start_image.
-- `save_element`: save a picture as an Element (character, prop, location, brand, other).
-Every paid call (`generate_image`, `generate_video`, `upscale_video`, `change_video`) first answers a quote: the price, the references it takes (its element_map says whose they are, left_out what it could not take). Show it, and call again with only its confirmation_token after the user's explicit yes; nothing is made or charged before.
+`generate_image`, `generate_video`, `upscale_video` and `change_video` first answer a quote: the price in credits, their balance, what goes in (element_map: whose photos they are; left_out_notes: what the model could not take, say it) and a confirmation_token. Nothing is charged yet. Show the price and the main settings in a line or two and wait for their yes; then call the same tool with only the confirmation_token (single use, 10 minutes). At most the quoted price is charged, and only for a file that is made. Never run more takes than they agreed to (variants 2-4 are each priced). A token is for that quote only: other settings need a new quote. Short of credits (credit_limit): give the buy_url when the answer has one. `edit_video` and `save_video_frame` are free and start at once.
 
-Reference files, read when the request needs them (read video-prompts before any multi-shot prompt):
-- [references/models.md](references/models.md): Our models, upscalers, edits and Elements; read for choosing a model, length, resolution or upscaler, or saying what Postory can and cannot do.
-- [references/images.md](references/images.md): Writing picture prompts; read for any picture: a photo, a product shot, an edit of a photo.
-- [references/characters.md](references/characters.md): Characters, real people, places, props and logos; read for a person, product or place that must stay the same, a real person, a logo.
-- [references/video-prompts.md](references/video-prompts.md): Writing video prompts: the seven blocks, stages and rules; read for before writing any video prompt longer than one sentence.
-- [references/plan.md](references/plan.md): The shot plan, the odds and the check before Generate; read for a clip with more than one shot, before its prompt.
-- [references/fixes.md](references/fixes.md): When a take comes back wrong; read for a take or picture came back wrong, or was refused.
-- [references/whole-video.md](references/whole-video.md): A whole video of several scenes, voices and words on screen; read for a film, an ad or anything longer than one scene; speech; titles.
-- [references/looks.md](references/looks.md): Real-footage looks, other styles, ideas and content checks; read for a look or style, a weak idea, or a risk of being refused.
+After the start a picture is usually back in about 20 seconds (`get_image_generation` if it is still pending); a video takes 1-5 minutes: call `get_video_generation` with wait_s=20 until it has succeeded or failed. Give them the url to open: this terminal shows no preview.
 
-The reference files were written for the Postory chat too; read their words as these tools: a card → the quote a paid call answers; the card's Regenerate → the same call again; edit_parts → `edit_video`; frame_at → `save_video_frame`; upscale → `upscale_video`; change → `change_video`; from_video N → the clip's id; the /create-character skill → a `generate_image` of the sheet the characters file describes; this chat → the user's Postory Media.
+## What they ask, and what you do
+
+- **"Make me an avatar" / "a character"**: read references/characters.md. One `generate_image` of a character sheet with aspect_ratio=16:9 (a face close-up and the whole body front, side and back on flat mid-gray). From their own photo: save the photo as an Element first (`save_element` with name, category=character and the photo's asset id) and name its @slug in the prompt. They like the sheet: `save_element` with category=character and the sheet's asset id; from then on its @slug brings that face into every picture and video.
+- **"A photo of my product" / "a realistic picture"**: read references/images.md. Their product: `save_element` with category=prop and its photo, then its @slug in the `generate_image` prompt. For the first picture of something that matters, offer one prompt on two models (two quotes) and let them pick.
+- **"Make a video of …"**: size it (one shot; one scene, one place and time, up to 30 s; or several scenes joined). Read references/plan.md and references/video-prompts.md. A scene with more than one shot gets the shot table with the odds, the model, length and price first; their notes; then the full prompt. Recommend a model and say why; the model is theirs to pick ("go with Seedance 2.5 Draft"). Then `generate_video` with prompt_as_is=true, model, duration, aspect_ratio, resolution, each Element named by @slug in the prompt (Postory adds its photos and names which they are). A first or last frame: start_image / end_image (then no reference photos on Seedance). Things in the scene: reference_images; a motion or camera to follow: reference_videos; a voice or music it moves to: reference_audio (Seedance, beside a reference photo or video). Draft first at 480p.
+- **"Use that model" / "make it 10 seconds" / "vertical"**: a new quote with that model, duration, aspect_ratio or resolution. Every quote lists each model's options and price (models); references/models.md says what each model is good for and its id.
+- **"Add her" / "put my logo in"**: a person or thing that recurs is an Element named by @slug in the prompt; a logo is a file in reference_images, bound in the prompt to one object ("the logo from the attached image, printed large on the lid").
+- **"Again" / "another take"**: a bad roll: a new quote with the same arguments, then its token. Wrong the same way twice: fix the sentence that caused it (references/fixes.md) and say which you changed.
+- **"Change the jacket" / "swap the man for her" / "make the boat red"** in a finished clip: `change_video` with video_id, prompt (what changes and what stays) and reference_images of who or what goes in. changer flux takes words only (clips up to 15 s), kling takes photos (3-20 s). The clip keeps its motion and sound.
+- **"Cut this out" / "trim" / "join them" / "put music on it"**: `edit_video` with parts in order, each a video_id with an optional start and end in seconds: keep 5-8 s is [{A, start 5, end 8}], cut 5-8 s out is [{A, end 5}, {A, start 8}], join is [{A}, {B}]; audio laid over with mode replace, under (music) or over (a voice-over). It copies, never re-encodes: only clips of one model, shape and resolution join, and a cut moves to the nearest key frame.
+- **"Grab a frame" / "continue from where it ended"**: `save_video_frame` with video_id and at_seconds: a PNG in their Media, usable as the next clip's start_image.
+- **"Make it 1080p" / "sharper"**: only the take they chose, with `upscale_video` (upscaler bytedance_standard: cheap; bytedance_pro: the best, slowest; flux: fast, very detailed). Never re-roll at a higher resolution: that is a new take.
+- **"Put it on a post"**: `create_draft` with the text, then `attach_media_from_library` with its asset id; or give post_id to `generate_image` or `generate_video` so it lands on that draft.
+- **A whole ad or short film**: references/whole-video.md: scenes of up to 30 s, one at a time, joined with `edit_video`.
+
+## How you work
+
+- You choose the quality, camera, cuts and wording; never ask about those. Ask only what changes the story and you cannot see: a photo of the real person or product, a real fork (how it ends, who speaks). Most requests need no question or one, never more than three, in one message, your recommendation first. Say what you chose in one line.
+- Every picture prompt has five things: what it is, where it is, the light, what else is in the frame, the look. Video is written as shots, each with its seconds and one thing happening, each cut while something still moves. Anything that must look the same every time goes in as a picture (an Element), not words. Plan, then a cheap draft, then the final.
+- Prompts are in English whatever language you talk in; for Seedance the seven blocks of references/video-prompts.md, sent with prompt_as_is=true.
+- A note changes only what it names; hand back the rest unchanged. Words that worked stay word for word.
+- Never invent a real person's face, a real logo or product: use their photo or Element. Never name a film, game, someone else's brand or a celebrity (references/looks.md).
+
+## Reference files
+
+Read the one the request needs (video-prompts before any multi-shot prompt):
+- [references/models.md](references/models.md): Our models, upscalers, edits and Elements. When: choosing a model, length, resolution or upscaler, or saying what Postory can and cannot do.
+- [references/images.md](references/images.md): Writing picture prompts. When: any picture: a photo, a product shot, an edit of a photo.
+- [references/characters.md](references/characters.md): Characters, real people, places, props and logos. When: a person, product or place that must stay the same, a real person, a logo.
+- [references/video-prompts.md](references/video-prompts.md): Writing video prompts: the seven blocks, stages and rules. When: before writing any video prompt longer than one sentence.
+- [references/plan.md](references/plan.md): The shot plan, the odds and the check before Generate. When: a clip with more than one shot, before its prompt.
+- [references/fixes.md](references/fixes.md): When a take comes back wrong. When: a take or picture came back wrong, or was refused.
+- [references/whole-video.md](references/whole-video.md): A whole video of several scenes, voices and words on screen. When: a film, an ad or anything longer than one scene; speech; titles.
+- [references/looks.md](references/looks.md): Real-footage looks, other styles, ideas and content checks. When: a look or style, a weak idea, or a risk of being refused.

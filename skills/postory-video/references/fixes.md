@@ -1,6 +1,6 @@
 # When a take comes back wrong
 
-Roll again or rewrite? If the prompt already says the right thing, it was a bad roll: run the same prompt once more (the card's Regenerate). If it fails the same way twice, or the prompt left a gap, change that sentence.
+Roll again or rewrite? If the prompt already says the right thing, it was a bad roll: run the same prompt once more (a new quote with the same arguments, then its token). If it fails the same way twice, or the prompt left a gap, change that sentence.
 
 Find the sentence: write down what the model drew, find the words or the picture that told it to, fix that and leave the rest exactly as it was. Hand back the same prompt with only those sentences changed, and say which.
 
@@ -22,8 +22,8 @@ Find the sentence: write down what the model drew, find the words or the picture
 | Refused: a real person's photo | Seedance takes none | Veo 3.1 Lite or Grok with the photo as the start frame |
 
 - The same note twice means the kind of fix is wrong: if you changed words, change the picture or the clock.
-- They love the take but not the ending: trim it (edit_parts) just before the unwanted part. A new ending: frame_at the last kept second, that still as the next clip's start_image with only what happens next, then join (clips of the same model, shape and resolution).
+- They love the take but not the ending: trim it (`edit_video`) just before the unwanted part. A new ending: a still of the last kept second (`save_video_frame`) as the next clip's start_image with only what happens next, then join (clips of the same model, shape and resolution).
 - They love the middle: keep it by trimming, make a short new beginning that ends on the action the kept part starts with, join.
-- One thing wrong inside a take they love: we cannot edit inside a video yet; say so, and offer a new take with that sentence fixed, or the trim.
+- One thing wrong inside a take they love (a prop, a face, the outfit, the colour): change just that in it (`change_video`); its motion and sound stay. Say what changes and what stays.
 - They like an accident: write it into the prompt before the next take, or it will not come back.
 - Check every take before calling it done: the prop is still there in the last shot, people go the right way, nobody says unwritten words.

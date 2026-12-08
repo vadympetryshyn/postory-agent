@@ -2,7 +2,7 @@
 
 What needs a picture: inside one generation words keep a person the same; across generations, or when the exact look matters, a picture saved as an Element.
 
-Characters: anyone in more than one clip gets a sheet (the /create-character skill: one 16:9 sheet on flat mid-gray, a face close-up and the whole body front, side and back). Grey because white blows out as a reference; flat light because baked light follows the character into every scene. They wear exactly what they wear in the video, every state written (jacket unzipped and open, sleeves pushed up). After it is drawn, save it as a Character Element (the card's Save as character, or save_element). Look at it full size: the video copies small marks faithfully.
+Characters: anyone in more than one clip gets a sheet (one `generate_image` with aspect_ratio=16:9: one 16:9 sheet on flat mid-gray, a face close-up and the whole body front, side and back). Grey because white blows out as a reference; flat light because baked light follows the character into every scene. They wear exactly what they wear in the video, every state written (jacket unzipped and open, sleeves pushed up). After it is drawn, save it as a Character Element (`save_element` with category=character and the sheet's asset_id). Look at it full size: the video copies small marks faithfully.
 In a video prompt bind it: "Maya - @maya . All panels of the sheet show the same young woman. Match her face, hair and clothes exactly as the sheet in every shot; ignore the gray backdrop."
 
 Real people, them included:
