@@ -3,7 +3,7 @@
 **Run your social media with your AI coding agent.** This is the plugin that connects
 [Postory](https://postory.io) to Claude Code, Codex, Cursor, Gemini CLI, Grok Build and any other agent that reads
 skills. Ask in plain words ("write three posts about our launch and schedule them next week") and your agent does it in
-your Postory account on X, Threads, Bluesky, LinkedIn, YouTube, Mastodon and Telegram: drafts, scheduling, images, your calendar, replies and post
+your Postory account on X, Threads, Bluesky, LinkedIn, YouTube, Pinterest, Mastodon and Telegram: drafts, scheduling, images, your calendar, replies and post
 stats. Before publishing now or sending replies, your agent shows you the text and asks in the chat (turn on “Manually
 approve publishing in Postory” to approve on a Postory page instead). Scheduling does not ask: scheduled posts, repeats,
 Auto-plug follow-ups and auto-publishing RSS feeds go out later with no further yes; you can cancel or switch them off.
