@@ -22,7 +22,7 @@ Find the sentence: write down what the model drew, find the words or the picture
 | Refused: a real person's photo | Seedance takes none | Veo 3.1 Lite or Grok with the photo as the start frame |
 
 - The same note twice means the kind of fix is wrong: if you changed words, change the picture or the clock.
-- They love the take but not the ending: trim it (`edit_video`) just before the unwanted part. A new ending: a still of the last kept second (`save_video_frame`) as the next clip's start_image with only what happens next, then join (clips of the same model, shape and resolution).
+- They love the take but not the ending: trim it (`edit_video`) just before the unwanted part. A new ending: trim it just before, then a still of the last kept second (`save_video_frame`) as the next clip's start_image with only what happens next (on Seedance only with no person in it; Veo and Grok take a person), then join; an ending they like with more to come: `generate_video` with continue_video the whole take (clips of the same model, shape and resolution).
 - They love the middle: keep it by trimming, make a short new beginning that ends on the action the kept part starts with, join.
 - One thing wrong inside a take they love (a prop, a face, the outfit, the colour): change just that in it (`change_video`); its motion and sound stay. Say what changes and what stays.
 - They like an accident: write it into the prompt before the next take, or it will not come back.

@@ -1,6 +1,6 @@
 # Writing video prompts: the seven blocks, stages and rules
 
-One scene, one generation: everything in one place and one stretch of time, up to 30 s on Seedance 2.5 (15 s on 2.0 Fast), cuts included; inside one generation faces, clothes and light hold. Start a new generation when the story moves place or time. 10-20 s is comfortable.
+One generation: everything in one place and one stretch of time, cuts included; inside one generation faces, clothes and light hold. Start a new generation when the story moves place or time. Its length is the user's; unasked, keep a generation to about 15 s (longer takes glitch more often) and carry a longer scene on in parts with `generate_video` with continue_video: each part's prompt only what happens next, opening on the pose the last part ended in, its person, place, look and voice lines word for word as the last part's. 10-15 s is comfortable.
 
 For Seedance write seven blocks, each on its own line with a blank line between, and send with prompt_as_is (the prompt text is English whatever language you talk in):
 [GOAL] A few sentences: what happens in order and the feeling it builds to. Start with the length ("Create a 15-second cinematic scene.").
