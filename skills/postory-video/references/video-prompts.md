@@ -2,7 +2,7 @@
 
 One generation: everything in one place and one stretch of time, cuts included; inside one generation faces, clothes and light hold. Start a new generation when the story moves place or time. Its length is the user's; unasked, keep a generation to about 15 s (longer takes glitch more often) and carry a longer scene on in parts with `generate_video` with continue_video: each part's prompt only what happens next, opening on the pose the last part ended in, its person, place and voice lines word for word as the last part's, and no light, colour or look lines (the part takes them from the clip it carries on; words for them, even the same, shift the colour at the join). 10-15 s is comfortable.
 
-For Seedance write seven blocks, each on its own line with a blank line between, and send with prompt_as_is (the prompt text is English whatever language you talk in):
+For a model whose prompt is written in blocks (its line in the models part) write seven blocks, each on its own line with a blank line between, and send with prompt_as_is (the prompt text is English whatever language you talk in):
 [GOAL] A few sentences: what happens in order and the feeling it builds to. Start with the length ("Create a 15-second cinematic scene.").
 [CHARACTER AND REFERENCES] One or two lines per reference, each bound by @name: who or what it is, what to take from the picture and what to ignore, what they wear (each state as the picture shows it), how they move. A place: "use this image for the layout, the same in every shot". A prop: where it starts, which way its label faces, whose hand.
 [SCENE] Time of day; the place as a path through it; each light, its direction and colour; who is where at the first frame and where anyone who comes in comes from.
@@ -34,13 +34,13 @@ So the model cannot misread it (it draws every noun it reads, even in a "don't")
 18. Words that worked stay word for word; change by adding a sentence.
 19. In a row of doors or tables the character goes to the one the model sees best: show the exact spot as its own start frame.
 
-References: bind each in its own sentence; say what to take and what to ignore; several views of one thing are one thing ("all panels show the same woman"); attach only what the scene needs. A reference is not a start frame: to open or end on an exact picture, use it as start_image / end_image (and then no reference photos on Seedance).
+References: bind each in its own sentence; say what to take and what to ignore; several views of one thing are one thing ("all panels show the same woman"); attach only what the scene needs. A reference is not a start frame: to open or end on an exact picture, use it as start_image / end_image (and then no reference photos: beside a frame they are dropped).
 
-Length: about 150-300 characters per second for a simple scene, up to about 650 for a fast one; at most 10,000. Over it, cut repeated mood, light and sound words, never a prop, a camera position or a state. Shape, length and resolution are the action's settings, not words; the seconds in GOAL and the stages match them.
+Length: about 150-300 characters per second for a simple scene, up to about 650 for a fast one; at most the model's own limit (its line). Over it, cut repeated mood, light and sound words, never a prop, a camera position or a state. Shape, length and resolution are the action's settings, not words; the seconds in GOAL and the stages match them.
 
-Grok Imagine Lite and Veo 3.1 Lite: one paragraph (up to 2,000 characters): subject, what happens, place, light, camera move, look, sound. With a start frame the picture says how everything looks: write only what moves, the camera and the sound.
+A model whose prompt is one paragraph (its line; up to its limit): subject, what happens, place, light, camera move, look, sound. With a start frame the picture says how everything looks: write only what moves, the camera and the sound.
 
-Example (Seedance 2.5 Draft, 15 s, 16:9, @maya @florist @flowershop saved):
+Example (a blocks model, 15 s, 16:9, @maya @florist @flowershop saved):
 [GOAL]
 Create a 15-second cinematic scene. A bike courier skids to a stop outside a small flower shop in the rain, hands the florist a parcel at his door and rides off. Quick and warm: a small kind moment on a gray morning.
 

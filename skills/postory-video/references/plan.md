@@ -22,6 +22,6 @@ The odds: your honest estimate out of 100 that the first or second draft gets th
 | A change or effect with no stage of its own | 10 | Its own stage, start and end described |
 | A film, game, someone else's brand or a real person named | 10 | Describe the look instead |
 | A landing on an exact spot | 5 | Write it so either result works |
-| A photorealistic person on Seedance with no reference | 15 | A drawn reference Element, or Veo / Grok |
+| A photorealistic person with no reference, on a model that takes no real person | 15 | A drawn reference Element, or Grok Imagine Lite |
 
 Before every Generate check: the Elements are the locked ones; the character lines and the look are word for word; model, length, shape and resolution are right and the stages add up; the only changes are the ones asked for; every prop has a hand and every person something to do; each stage starts where the one before left off; nothing names a film, game, brand or unconsenting real person; the number of takes is what they agreed.
