@@ -12,7 +12,7 @@ The candle from the attached photo, lit, on a narrow wooden shelf above a white 
 
 - Say what is there. A thing named in a "no" list tends to show up; add one exclusion only after two pictures show the same unwanted thing. Clothes are the exception: "plain, with no logos or writing".
 - Only what that camera could see: a person across the street is a shape and a colour, not a face.
-- Words in a picture: the exact words in quotes, the font style, colour and place; a model that spells (GPT Image 2).
+- Words in a picture: the exact words in quotes, the font style, colour and place; a model that spells (GPT Image 2.6).
 - Realism is imperfect: a little motion blur, a crooked frame, flash shadows, skin with pores, worn materials. No studio or retouching words unless that is the look.
 - Capture styles change the whole picture: a phone snapshot, a selfie at arm's length, a disposable camera with hard flash, a 35mm film photo, a fisheye skate angle, a quiet documentary photo, a hidden shot from across the street, an early 2000s camcorder frame, a clean studio product shot, a warm film still.
 - Edits: "Keep this picture exactly as it is and change only the jacket, to deep forest green (#1F4D2B)." Repeat what must stay on every round. When a model will not count or spell after two tries, take the best and ask for that one change.

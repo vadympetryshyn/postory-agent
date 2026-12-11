@@ -1,6 +1,6 @@
 ---
 name: postory
-description: Draft, schedule and publish posts on X, Threads, Bluesky, LinkedIn, YouTube, Pinterest, Mastodon and Telegram through Postory — the user's Postory calendar, scheduled posts, drafts, media library, AI images and videos, posts written by Postory's AI when asked, one post for several accounts, publish-now with the user's yes, answering replies, and post stats. Use when the user asks to write, plan, schedule or publish their social media posts, asks for their post stats, asks what is on their calendar or scheduled, or names Postory.
+description: Draft, schedule and publish posts on X, Threads, Bluesky, LinkedIn, Instagram, Facebook, YouTube, Pinterest, Mastodon and Telegram through Postory — the user's Postory calendar, scheduled posts, drafts, media library, AI images and videos, posts written by Postory's AI when asked, one post for several accounts, publish-now with the user's yes, answering replies, and post stats. Use when the user asks to write, plan, schedule or publish their social media posts, asks for their post stats, asks what is on their calendar or scheduled, or names Postory.
 license: Proprietary
 metadata:
   homepage: https://postory.io/features/mcp
@@ -9,8 +9,8 @@ metadata:
 
 # Postory
 
-Postory holds the user's X, Threads, Bluesky, LinkedIn, YouTube, Pinterest, Mastodon and Telegram accounts, drafts, calendar and media library, and post stats
-for X, Threads, Bluesky and Pinterest (replies only on X, Threads and Bluesky; an account on another network has no
+Postory holds the user's X, Threads, Bluesky, LinkedIn, Instagram, Facebook, YouTube, Pinterest, Mastodon and Telegram accounts, drafts, calendar and media library, and post stats
+for X, Threads, Bluesky, Instagram, Facebook and Pinterest (replies only on X, Threads, Bluesky, Instagram and Facebook; an account on another network has no
 stats, data refresh or replies: `list_accounts` says).
 
 **Connect.** The MCP server `https://postory.io/mcp` (this plugin adds it). On first use the user signs in to Postory
@@ -71,8 +71,10 @@ Each tool's own description has its arguments and answers; this skill says which
    it), `delete_skill` removes one (only when the user asks). **Elements** ("write
    about @our-app"): `list_elements` gives the items the user saved in Postory, each an `@slug` with a category, a
    text and up to 4 files. An `@slug` of theirs stands for the item's `text`; its images go on a draft with
-   `attach_media_from_library`. `save_element` creates or changes one (files by `list_media_library` ids),
-   `delete_element` removes one, its images stay in the library (only when the user asks). **AI instructions**
+   `attach_media_from_library`. A character's own `voice` goes into every video of it by itself (never ask
+   which voice); its `locations` are only offered — a scene with no place named: ask which, or offer a new one.
+   `save_element` creates or changes one (files by `list_media_library` ids; links: `voice`, `locations`,
+   `characters`), `delete_element` removes one, its images stay in the library (only when the user asks). **AI instructions**
    (Settings → AI instructions and each account's page): `get_instructions` shows them, each account's bio,
    writing profile and posting language too; `update_instructions` changes only the fields sent (only when the
    user asks). **Notifications** (Settings → Notifications): `get_me`'s `notifications` shows which Postory emails

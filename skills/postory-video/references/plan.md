@@ -1,6 +1,6 @@
 # The shot plan, the odds and the check before Generate
 
-Whenever one generation holds more than one shot, show the plan before the full prompt, as a table:
+A script or scenario they asked for is one code block with its shots inside (the body); this table comes when they go on to make it. Whenever one generation holds more than one shot, show the plan before the full prompt, as a table:
 | # | Seconds | Camera | What happens | Odds | What would raise them |
 then "Scene: <the weakest shot's odds>", the model, length, shape and the price. Fix problems in words, where it is free.
 
@@ -22,6 +22,6 @@ The odds: your honest estimate out of 100 that the first or second draft gets th
 | A change or effect with no stage of its own | 10 | Its own stage, start and end described |
 | A film, game, someone else's brand or a real person named | 10 | Describe the look instead |
 | A landing on an exact spot | 5 | Write it so either result works |
-| A photorealistic person with no reference, on a model that takes no real person | 15 | A drawn reference Element, or Grok Imagine Lite |
+| A photorealistic person with no reference, on a model that takes no real person | 15 | A drawn character sheet saved as an Element |
 
 Before every Generate check: the Elements are the locked ones; the character lines and the look are word for word; model, length, shape and resolution are right and the stages add up; the only changes are the ones asked for; every prop has a hand and every person something to do; each stage starts where the one before left off; nothing names a film, game, brand or unconsenting real person; the number of takes is what they agreed.

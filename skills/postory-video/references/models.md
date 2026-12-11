@@ -6,7 +6,7 @@ Video models — what each is for, takes and does not take, how its prompt is wr
   Write the prompt in labelled blocks, at most 10000 characters. Shows its price first. About 35 credits/s.
 - **Seedance 2.5 Flash** (`bytedance/seedance-2.5-flash`): faster and cheaper than the main, a little less detail: simpler scenes. 4-30 s, 480p/720p, 9:16, 1:1, 16:9, sound on or off.
   Takes: a start frame and an end frame; up to 9 reference photos put into the scene; up to 3 reference videos to follow (each up to 15 s); up to 3 audio files it follows (together up to 15 s). Not: no photo of a real person (a made-up one only). It carries a clip on by following its end as a reference video.
-  Write the prompt in labelled blocks, at most 10000 characters. Shows its price first. About 23 credits/s.
+  Write the prompt in labelled blocks, at most 10000 characters. Shows its price first. About 10 credits/s.
 - **Seedance 2.5 Draft** (`bytedance/seedance-2.5-draft`): a cheap rough take to check an idea before the real one. 4-30 s, 480p, 9:16, 1:1, 16:9, sound on or off.
   Takes: a start frame and an end frame; up to 9 reference photos put into the scene; up to 3 reference videos to follow (each up to 15 s); up to 3 audio files it follows (together up to 15 s). Not: no photo of a real person (a made-up one only). It carries a clip on by following its end as a reference video.
   Write the prompt in labelled blocks, at most 10000 characters. Shows its price first. About 16 credits/s.
@@ -17,12 +17,12 @@ Seedance (Seedance 2.5, Seedance 2.5 Flash, Seedance 2.5 Draft): Seedance refuse
 Grok Imagine Lite: Takes a real person's photo as the start frame. It makes its own voice: describe the voice in words. Continuing a clip it starts on the clip's last frame, at its own look and voice. Parts of one video go at 720p: at 480p a clip that starts on a frame comes out smaller than one from text, and the two cannot be joined.
 
 Who takes what (cheapest first) — a model the chosen one cannot replace for a need is named from here:
-- a reference video: Seedance 2.5 Draft, Seedance 2.5 Flash, Seedance 2.5
-- reference photos: Seedance 2.5 Draft, Seedance 2.5 Flash, Seedance 2.5
-- reference audio: Seedance 2.5 Draft, Seedance 2.5 Flash, Seedance 2.5
-- an end frame: Seedance 2.5 Draft, Seedance 2.5 Flash, Seedance 2.5
+- a reference video: Seedance 2.5 Flash, Seedance 2.5 Draft, Seedance 2.5
+- reference photos: Seedance 2.5 Flash, Seedance 2.5 Draft, Seedance 2.5
+- reference audio: Seedance 2.5 Flash, Seedance 2.5 Draft, Seedance 2.5
+- an end frame: Seedance 2.5 Flash, Seedance 2.5 Draft, Seedance 2.5
 - a photo of a real person: Grok Imagine Lite
-- continuing a clip: Grok Imagine Lite, Seedance 2.5 Draft, Seedance 2.5 Flash, Seedance 2.5
+- continuing a clip: Grok Imagine Lite, Seedance 2.5 Flash, Seedance 2.5 Draft, Seedance 2.5
 
 Any model: a start or end frame and reference photos, videos or audio never go together (beside a frame they are left out). Parts of one video (continue) and clips to join stay on one model, shape and resolution.
 
@@ -35,11 +35,11 @@ Change inside a video (the same clip, its motion and sound kept; one change per 
 - Kling 4 Flash Edit (kling): Swap a person or a thing for the one in your photo, same motion. Takes photos. Clips 3-20 s, up to 4 photos.
 
 Image models (default Seedream 5.5; each takes up to 3 photos):
-- Nano Banana 2.1 (`google/gemini-nano-banana-2.1`): 1K/2K/4K
-- GPT Image 2 (`openai/gpt-5.4-image-2`): 1K/2K
+- Nano Banana 3 (`google/gemini-nano-banana-3`): 1K/2K/4K
+- GPT Image 2.6 (`openai/gpt-image-2.6-flare`): 1K
 - Grok Imagine Image 2.0 (`x-ai/grok-imagine-image-2.0`): 1K/2K
 - Seedream 5.5 (`bytedance-seed/seedream-5-5`): 2K
-Seedream 5.5 is the cheapest and the largest picture and keeps a face from a photo; GPT Image 2 for words on the picture and fine edits; Nano Banana 2.1 a strong all-rounder; Grok Imagine Image 2.0 another look. For the first picture of something that matters, offer to try one prompt on two or more and let them pick.
+Seedream 5.5 is the cheapest and the largest picture and keeps a face from a photo; GPT Image 2.6 for words on the picture and fine edits; Nano Banana 3 a strong all-rounder; Grok Imagine Image 2.0 another look. For the first picture of something that matters, offer to try one prompt on two or more and let them pick.
 
 Edits (free, no AI): join, trim, cut out or replace parts of their videos, up to 10 parts. The clips are copied, never re-encoded, so only clips of the same frame size and format join: clips from one model at one shape and resolution. A start moves to the nearest key frame.
 Elements: a name, an @name, a category (character, prop, location, brand, voice, other), a text and up to 4 files. @name in an image or video prompt brings its files; a brand is a style, not an object; a voice is one audio sample (MP3 or WAV, 2-15 s) that a model taking reference audio speaks in, the other models only its text.

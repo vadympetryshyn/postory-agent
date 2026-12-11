@@ -1,5 +1,5 @@
 ---
-description: "Draft answers to replies people left on your X, Threads or Bluesky posts, then send the ones you approve."
+description: "Draft answers to replies people left on your X, Threads, Bluesky, Instagram or Facebook posts, then send the ones you approve."
 argument-hint: "[account] [count] [post]"
 ---
 <!-- Generated from the Postory MCP prompt `reply_inbox` (Answer my replies) by back/scripts/build_agent_bundle.py. Do not edit. -->
