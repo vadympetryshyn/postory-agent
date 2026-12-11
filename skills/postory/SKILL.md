@@ -67,6 +67,8 @@ Each tool's own description has its arguments and answers; this skill says which
    it for 1 credit only when the user asks: price first, then the `confirmation_token` after their yes), `search_mentions` (the exact
    handle to @-mention). **A skill** ("apply my skill Hook first to this"): `list_skills` with its slug gives
    the instructions the user saved in Postory; apply them to the text yourself. `generate_image` takes `skill` too.
+   Postory's own Video Director (`built_in` in `list_skills`) writes video scripts and prompts: read it, and a part
+   it lists (`part`), before writing a video prompt.
    `save_skill` creates or changes one (its cover: `cover_asset_id`, an image of `list_media_library`; `""` removes
    it), `delete_skill` removes one (only when the user asks). **Elements** ("write
    about @our-app"): `list_elements` gives the items the user saved in Postory, each an `@slug` with a category, a
@@ -110,6 +112,7 @@ Each tool's own description has its arguments and answers; this skill says which
    Postory's `generate_image` where the app offers it, before any image generator of your own — call it without a
    token for the price, show the price, and only after the user's yes in this chat call it with the
    `confirmation_token` (it goes on the draft part `post_id`, or the library); `pending`: `get_image_generation`.
+   To change the user's own image, or draw in the look of one, pass its id in `images` or `example_images`.
    Charged only for an image made. A new video clip: `generate_video` where the app offers it, the same two calls
    (tell the user the price and that it takes 1-5 minutes); `pending`: `get_video_generation` again until it is done.
    Join, trim or cut the user's videos: `edit_video` (parts in order, each a library or draft video, whole or its
