@@ -68,7 +68,8 @@ Each tool's own description has its arguments and answers; this skill says which
    handle to @-mention). **A skill** ("apply my skill Hook first to this"): `list_skills` with its slug gives
    the instructions the user saved in Postory; apply them to the text yourself. `generate_image` takes `skill` too.
    Postory's own Video Director (`built_in` in `list_skills`) writes video scripts and prompts: read it, and a part
-   it lists (`part`), before writing a video prompt.
+   it lists (`part`), before the first step of a video with a person, a product or several shots: it makes the
+   character and the place first (`generate_image` with `skill` `create-character` / `create-location`).
    `save_skill` creates or changes one (its cover: `cover_asset_id`, an image of `list_media_library`; `""` removes
    it), `delete_skill` removes one (only when the user asks). **Elements** ("write
    about @our-app"): `list_elements` gives the items the user saved in Postory, each an `@slug` with a category, a
@@ -105,6 +106,8 @@ Each tool's own description has its arguments and answers; this skill says which
 4. **Images.** The user's images in this chat: `attach_media_from_chat` right after `create_draft`. From their
    library: `list_media_library` (files and folders), then `attach_media_from_library` (`replace_media_id`: in that
    attachment's place); `save_media_to_library` keeps a draft's file there. From a link: `attach_media_from_url`.
+   A file to make an AI image or video from, or to keep, needs no draft: either tool without `post_id` saves it in
+   the library, and its `asset_id` is what `generate_image`, `generate_video`, `save_element` and the video tools take.
    On a draft: `update_media_alt` sets alt text, `remove_media` takes a file off (ids from `get_draft`).
    The library itself: `save_media_folder` and `delete_media_folder` (its files stay), `update_library_media` (move, order, keep, a file's own alt),
    `update_media_settings` (default folder, a longer auto-delete period). No tool deletes a library file or
@@ -112,7 +115,8 @@ Each tool's own description has its arguments and answers; this skill says which
    Postory's `generate_image` where the app offers it, before any image generator of your own — call it without a
    token for the price, show the price, and only after the user's yes in this chat call it with the
    `confirmation_token` (it goes on the draft part `post_id`, or the library); `pending`: `get_image_generation`.
-   To change the user's own image, or draw in the look of one, pass its id in `images` or `example_images`.
+   In an app that shows Postory's cards, the card shows the price, the progress and the finished file:
+   end your turn once it is started. To change the user's own image, or draw in the look of one, pass its id in `images` or `example_images`.
    Charged only for an image made. A new video clip: `generate_video` where the app offers it, the same two calls
    (tell the user the price and that it takes 1-5 minutes); `pending`: `get_video_generation` again until it is done.
    Join, trim or cut the user's videos: `edit_video` (parts in order, each a library or draft video, whole or its
@@ -143,9 +147,8 @@ Each tool's own description has its arguments and answers; this skill says which
    stay) — only when the user asks.
 7. **Calendar.** "My calendar" / "what's scheduled" is Postory's: `list_scheduled` (`since`/`until`; `include` adds
    the dated drafts and what went out) merges every account when none is named and there is no default; so do
-   `list_posts`, `list_replies` and the three searches (every account with an archive, each row naming its account,
-   one cursor). `list_drafts` and `list_published` (what went out) read one account: with several and no default,
-   ask which, or call once per account.
+   `list_drafts`, `list_published` (what went out), `list_posts`, `list_replies` and the three searches (each row
+   naming its account, one cursor; the archive reads take every account with an archive).
 8. **Publish now** only when the user asks for it: `preflight_publish` → show each account's full text, media and
    cost, then end your turn → the user's next message says yes → `publish_draft` with the token; never both in one
    turn. Live only on `status: success` (give the `permalink`); otherwise check `get_publish_status` before saying
