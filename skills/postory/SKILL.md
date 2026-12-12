@@ -147,8 +147,9 @@ Each tool's own description has its arguments and answers; this skill says which
    stay) — only when the user asks.
 7. **Calendar.** "My calendar" / "what's scheduled" is Postory's: `list_scheduled` (`since`/`until`; `include` adds
    the dated drafts and what went out) merges every account when none is named and there is no default; so do
-   `list_drafts`, `list_published` (what went out), `list_posts`, `list_replies` and the three searches (each row
-   naming its account, one cursor; the archive reads take every account with an archive).
+   `list_drafts` (the draft made last comes first), `list_published` (what went out), `list_posts`, `list_replies`,
+   `list_received_replies`, `get_replies_to_answer` and the three searches (each row naming its account, one cursor;
+   the archive reads take every account with an archive).
 8. **Publish now** only when the user asks for it: `preflight_publish` → show each account's full text, media and
    cost, then end your turn → the user's next message says yes → `publish_draft` with the token; never both in one
    turn. Live only on `status: success` (give the `permalink`); otherwise check `get_publish_status` before saying
@@ -156,10 +157,12 @@ Each tool's own description has its arguments and answers; this skill says which
 9. **Replies.** `list_received_replies` reads the replies people left (one by its author or words). To answer:
    `get_replies_to_answer` → write one answer per reply: follow its `writing_profile` when not empty, and that
    reply's own examples (the user's past replies), with its `writer_instructions` (the user's own writing
-   instructions), when not empty, over both; each fits the account's `limits.text_max` → show them →
+   instructions), when not empty, over both (over several accounts each `accounts` entry holds its own, and
+   `answer_replies` goes once per account); each fits the account's `limits.text_max` → show them →
    `answer_replies` without a token (preview and cost) → the user's yes → `answer_replies` with the token. Postory's
    own chat (Home and Studio on postory.io) also answers comments: there the user sends them by clicking its card.
-10. **Stats and history.** `get_performance_summary` for a period (totals, change, top posts, best hours),
+10. **Stats and history.** `get_performance_summary` for a period (totals, change, top posts, best hours; with
+    several accounts, none named and no default, every account side by side from saved data),
     `list_posts` to rank posts, `get_post_stats` for one post; by words: `search_posts`, `search_replies`,
     `search_replies_by_parent` (posts the user replied to). `days=N` is today and the N-1 days before on the
     user's timezone, the same posts on every read. A read of data over an hour old refreshes the account
