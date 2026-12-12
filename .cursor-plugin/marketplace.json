@@ -10,7 +10,7 @@
     {
       "name": "postory",
       "source": "./",
-      "description": "Run your social media with AI agents: draft, schedule and publish X, Threads, Bluesky, LinkedIn, Instagram, Facebook, YouTube, Pinterest, Mastodon and Telegram posts through Postory."
+      "description": "Your AI social media studio: create posts, images and short videos, then schedule and publish them to X, Threads, Bluesky, LinkedIn, Instagram, Facebook, YouTube, Pinterest, Mastodon and Telegram through Postory."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "postory",
-  "version": "0.2.149",
-  "description": "Run your social media with AI agents: draft, schedule and publish X, Threads, Bluesky, LinkedIn, Instagram, Facebook, YouTube, Pinterest, Mastodon and Telegram posts, answer replies and read your stats through Postory's MCP server.",
+  "version": "0.2.150",
+  "description": "Your AI social media studio: create posts, images and short videos, then schedule and publish them to X, Threads, Bluesky, LinkedIn, Instagram, Facebook, YouTube, Pinterest, Mastodon and Telegram, answer replies and read your stats through Postory's MCP server.",
   "author": {
     "name": "Postory",
     "url": "https://postory.io"
@@ -26,8 +26,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Postory",
-    "shortDescription": "Run your social media with AI",
-    "longDescription": "Run your social media with AI agents: draft, schedule and publish posts on X, Threads, Bluesky, LinkedIn, Instagram, Facebook, YouTube, Pinterest, Mastodon and Telegram, attach images, see your calendar, answer replies and read your post stats in Postory.",
+    "shortDescription": "Your AI social media studio",
+    "longDescription": "Your AI social media studio: create posts, images and short videos with AI, schedule and publish them on X, Threads, Bluesky, LinkedIn, Instagram, Facebook, YouTube, Pinterest, Mastodon and Telegram, see your calendar and media library, answer replies and read your post stats in Postory.",
     "developerName": "Postory",
     "category": "Productivity",
     "capabilities": [
